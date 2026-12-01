@@ -1747,26 +1747,18 @@ function broadcastPause(playing){
 }
 
 // ====== SUKA & PLAYLIST ======
+// ====== SUKA & PLAYLIST ======
 function playlists(){
-  if(!me) return;
+  if(!me) return [];
   const list = rd("sf_pl_" + me.username, []);
-  const box = $("myPlaylists") || $("playlistList") || document.querySelector("[data-my-playlists]");
-  if(!box) return;
-  if(!Array.isArray(list) || !list.length){
-    box.innerHTML = `<div class="muted" style="font-size:12px;padding:4px 6px">Belum ada playlist. Tekan + untuk buat.</div>`;
-    return;
-  }
-  box.innerHTML = list.map((pl, idx) =>
-    `<button type="button" class="chan${view.type === "playlist" && view.idx === idx ? " on" : ""}" data-pl-idx="${idx}">🎵 <span>${esc(pl.name || "Playlist")}</span></button>`
-  ).join("");
-  box.querySelectorAll("[data-pl-idx]").forEach(btn => {
-    btn.onclick = () => {
-      view = { type: "playlist", idx: Number(btn.dataset.plIdx) };
-      render();
-      renderSide();
-    };
-  });
+  return Array.isArray(list) ? list : [];
 }
+
+const savePlaylists = list => {
+  if(!me) return;
+  wr("sf_pl_" + me.username, list);
+  renderSide();
+};
 
 function syncLike(){
   const on = current && liked.has(current.key);
@@ -1776,8 +1768,9 @@ function syncLike(){
   $("dmCount").textContent = getMyFriends().length || "";
   $("userCount").textContent = sortedUsers().length || "";
   ensureSoundMixerButton();
-if($("btnSoundMixer")) $("btnSoundMixer").textContent = hasPremium() ? "🎛 Sound" : "🔒 Sound";
+  if($("btnSoundMixer")) $("btnSoundMixer").textContent = hasPremium() ? "🎛 Sound" : "🔒 Sound";
 }
+
 $("likeBtn").onclick = () => {
   if(!current) return;
   requireLogin("Masuk dulu untuk menyukai lagu.", () => {
