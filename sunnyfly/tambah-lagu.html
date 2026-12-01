@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunnyfly — Tambah lagu</title>
+<style>
+body{margin:0;background:#15121d;color:#f5f1fb;font:15px/1.5 system-ui,sans-serif;display:grid;place-items:start center;padding:32px 16px}
+main{width:100%;max-width:560px}h1{color:#ffc233;margin:0 0 4px}p{color:#a199ba}
+label{display:block;margin:14px 0 0;font-weight:700;font-size:14px}small{display:block;color:#a199ba;font-weight:400}
+input{width:100%;box-sizing:border-box;margin-top:6px;background:#0e0c14;border:1px solid #322b45;border-radius:8px;padding:10px 12px;color:inherit;font:inherit}
+pre{background:#0e0c14;border:1px solid #322b45;border-radius:10px;padding:14px;overflow:auto;color:#3ee0c1;white-space:pre-wrap}
+button{background:#ffc233;color:#2a1f00;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer}
+ol{color:#a199ba;padding-left:20px}
+</style></head><body><main>
+<h1>☀ Tambah lagu</h1>
+<p>Isi formulir, salin hasilnya, lalu tempel ke <b>songs.js</b>.</p>
+<ol><li>Taruh file mp3 di folder <b>music/</b> dan cover di folder <b>covers/</b>.</li>
+<li>Isi formulir di bawah (cukup nama file, tanpa nama folder).</li>
+<li>Salin hasilnya, tempel di dalam daftar <b>SONGS</b> di songs.js, sebelum tanda <b>];</b>.</li></ol>
+<label>Judul lagu<input id="t" placeholder="Senja di Priangan"></label>
+<label>Nama artis<input id="a" placeholder="Tasik Beats"></label>
+<label>Genre<small>Genre baru otomatis jadi ruang genre baru.</small><input id="g" placeholder="Santai"></label>
+<label>Nama file mp3<small>Contoh: senja-di-priangan.mp3 (tanpa spasi)</small><input id="f" placeholder="senja-di-priangan.mp3"></label>
+<label>Nama file cover (opsional)<input id="c" placeholder="senja.jpg"></label>
+<label>Hasil<pre id="out">Isi formulir di atas…</pre></label>
+<button id="cp">Salin hasil</button> <span id="ok"></span>
+<script>
+const $=i=>document.getElementById(i);
+function build(){
+  const t=$("t").value.trim(),a=$("a").value.trim(),g=$("g").value.trim(),f=$("f").value.trim(),c=$("c").value.trim();
+  if(!t||!a||!g||!f){$("out").textContent="Isi formulir di atas…";return}
+  $("out").textContent=`  { title: ${JSON.stringify(t)}, artist: ${JSON.stringify(a)}, genre: ${JSON.stringify(g)},\n    file: ${JSON.stringify("music/"+f)}, cover: ${JSON.stringify(c?"covers/"+c:"")} },`;
+}
+document.querySelectorAll("input").forEach(i=>i.oninput=build);
+$("cp").onclick=async()=>{const x=$("out").textContent;if(x.startsWith("Isi"))return;
+  try{await navigator.clipboard.writeText(x);$("ok").textContent="Tersalin ✓"}catch{$("ok").textContent="Blok teks lalu salin manual."}};
+</script></main></body></html>

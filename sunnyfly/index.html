@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunnyfly — Musik & Komunitas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="side">
+      <div class="brand">☀ Sunnyfly</div>
+
+      <nav class="navs">
+        <button class="nav on" id="navHome"> Beranda</button>
+        <button class="nav" id="navFeed"> Linimasa <b id="feedCount">0</b></button>
+        <button class="nav" id="navMessages"> Pesan <b id="dmCount">0</b></button>
+        <button class="nav" id="navLiked"> Disukai <b id="likedCount">0</b></button>
+        <button class="nav" id="navUsers"> Teman <b id="userCount">0</b></button>
+      </nav>
+
+      <div class="sec-title">
+        <span>Playlist saya</span>
+        <button class="plus" id="addPl" title="Buat playlist baru">＋</button>
+      </div>
+      <div class="inline-form" id="newPl" hidden>
+        <input id="plName" maxlength="30" placeholder="Nama playlist...">
+        <button id="plOk">Buat</button>
+      </div>
+      <ul class="chans" id="plList"></ul>
+
+      <div class="sec-title"><span>Ruang genre</span></div>
+      <ul class="chans" id="groupList"></ul>
+
+      <div class="sec-title">
+        <span>Grup buatan</span>
+        <button class="plus" id="addGroup" title="Buat grup baru">＋</button>
+      </div>
+      <div class="inline-form" id="newGroup" hidden>
+        <input id="ngName" maxlength="30" placeholder="Nama grup...">
+        <button id="ngOk">Buat</button>
+      </div>
+      <ul class="chans" id="myGroups"></ul>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <label class="search-wrap">
+          <span></span>
+          <input id="search" type="search" placeholder="Cari lagu, artis, atau genre...">
+        </label>
+        <div class="auth-bar" id="authBar"></div>
+      </header>
+
+      <div class="page-head">
+        <h1 id="title">Beranda</h1>
+        <p id="subtitle"></p>
+      </div>
+
+      <section id="content"></section>
+    </main>
+
+    <aside class="right">
+      <div class="rail-box">
+        <div class="rail-h">Anggota Grup</div>
+        <ul class="members" id="members"></ul>
+      </div>
+      <div class="rail-box chat-box">
+        <div class="rail-h">Obrolan Grup</div>
+        <div class="chat" id="chat"></div>
+        <div class="chat-form">
+          <button type="button" id="shareGroupSong" title="Bagikan lagu yang sedang diputar" style="padding:0 10px;border-radius:999px;background:var(--rail);border:1px solid var(--line);color:var(--sun);font-weight:700;font-size:12px">♪</button>
+          <input id="msg" maxlength="500" placeholder="Kirim pesan ke grup...">
+          <button id="send">Kirim</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="player">
+    <div class="p-now" id="openNowPlaying" title="Klik untuk layar penuh">
+      <div class="cover" id="pCover"></div>
+      <div class="p-meta">
+        <strong id="pTitle">Pilih lagu untuk mulai</strong>
+        <small id="pArtist">—</small>
+      </div>
+    </div>
+
+    <div class="p-mid">
+      <div class="p-btns">
+        <button id="prev" title="Sebelumnya">⏮</button>
+        <button class="play-btn" id="play" title="Putar / Jeda">▶</button>
+        <button id="next" title="Berikutnya">⏭</button>
+      </div>
+      <div class="p-bar">
+        <span id="cur">0:00</span>
+        <input type="range" id="seek" min="0" max="100" value="0">
+        <span id="dur">0:00</span>
+      </div>
+    </div>
+
+    <div class="p-vol">
+      <button id="likeBtn" title="Sukai lagu ini">♡</button>
+      <span>🔊</span>
+      <input type="range" id="volume" min="0" max="1" step="0.02" value="0.7">
+    </div>
+  </footer>
+
+  <div class="np-modal" id="npModal" hidden></div>
+  <div class="modal-bg" id="socialModal" hidden></div>
+  <audio id="audio"></audio>
+
+  <script src="songs.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
